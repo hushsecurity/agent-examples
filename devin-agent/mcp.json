@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hush": {
+      "command": "hush",
+      "args": ["gateway", "proxy", "https://<gateway>/mcp", "--identity", "devin"]
+    }
+  }
+}

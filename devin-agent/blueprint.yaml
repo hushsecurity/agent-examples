@@ -1,0 +1,8 @@
+# Add to your Devin organization's blueprint (Settings > Environment >
+# Blueprints > Organization blueprint), or merge into its `initialize` list.
+initialize:
+  # Lets sessions get an OIDC token from Devin: devin-oidc token --audience <aud>
+  - uses: github.com/CognitionAI/actions/setup-devin-oidc@main
+  # The hush CLI, whose gateway proxy signs in with that token
+  - name: Install the hush CLI
+    run: curl -fsSL https://raw.githubusercontent.com/hushsecurity/hush-cli/main/install.sh | sudo sh && hush version

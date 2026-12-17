@@ -1,0 +1,27 @@
+# Copy to .github/workflows/hush-agent.yml, with agent.py and requirements.txt
+# in hush-agent/. Set the repository variable HUSH_GATEWAY_URL to
+# https://<gateway>/mcp.
+name: hush-agent
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  id-token: write # lets the job get its OIDC token
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the hush CLI
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/hushsecurity/hush-cli/main/install.sh | INSTALL_DIR="$HOME/.local/bin" sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: pip install -r hush-agent/requirements.txt
+      - run: python hush-agent/agent.py
+        env:
+          HUSH_GATEWAY_URL: ${{ vars.HUSH_GATEWAY_URL }}

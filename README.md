@@ -20,6 +20,7 @@ side, the platform side and the agent's code.
 | [`github-actions-agent`](github-actions-agent) | GitHub Actions (a generic OIDC issuer) | The `hush` CLI exchanges the job's OIDC token for a Hush token | |
 | [`client-secret-agent`](client-secret-agent) | Anywhere, with no workload identity | Exchanges an id and secret for a Hush token | |
 | [`hand-off-agents`](hand-off-agents) | Anywhere (two agents) | One agent hands the user off to another, which calls the gateway | ✓ Hand-off between agents |
+| [`hand-off-autonomous-agents`](hand-off-autonomous-agents) | Anywhere (two agents, here as AWS IAM roles) | One agent hands work to another, which calls the gateway in the same session | |
 | [`your-api`](your-api) | Anywhere | Gets a Hush token for your own API, which checks it | ✓ Token exchange |
 
 ## Before you start
@@ -74,7 +75,8 @@ Every example needs:
 - **Handing off.** An agent acting for a user can pass the user on to another
   agent: it exchanges its token with `resource` set to the other agent's
   `resource`, and the other agent exchanges what it gets (see
-  [`hand-off-agents`](hand-off-agents)).
+  [`hand-off-agents`](hand-off-agents)). Agents with no user hand work off the
+  same way (see [`hand-off-autonomous-agents`](hand-off-autonomous-agents)).
 - **Your own APIs.** Beyond the gateway, Hush issues agents tokens for your
   own APIs (resource servers), which your API or its gateway checks (see
   [`your-api`](your-api)).

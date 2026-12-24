@@ -80,9 +80,12 @@ examples).
   `resource` attribute of `hush_service_agent` (`https://<Hush API>/v1/agents/<agent id>`),
   also shown on the agent's page in the Hush console. The hand-off token works
   only for that agent, and reaches no apps by itself.
-- **The specialist must act for users and admit this user** (its `assignment`
-  rules; without any, it may act for every user). If it's disabled, or may
-  not act for the user, Hush refuses the hand-off and says why.
+- **To get the user, the specialist must act for users and admit this user**
+  (its `assignment` rules; without any, it may act for every user). If it's
+  disabled, or may not act for the user, Hush refuses the hand-off and says
+  why. A specialist that doesn't act for users at all gets the work without
+  the user (see [`hand-off-autonomous-agents`](../hand-off-autonomous-agents)),
+  from the late December 2026 Hush release on.
 - **Apps are granted to the agent that calls them**: here only the specialist
   needs DeepWiki. As always when acting for a user, the app must also admit
   that user.

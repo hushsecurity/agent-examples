@@ -95,7 +95,7 @@ examples).
   it can hand the user off straight from that token: one exchange instead of
   two. The front agent then signs in with a workload token issued for the
   gateway: a secret doesn't say which gateway the user's token is for.
-- **A chain holds at most four agents**, and no agent twice.
+- **An agent can be in a chain only once.**
 - **The hand-off token expires with the user's token**, as every token in the
   chain does.
 
